@@ -52,7 +52,6 @@ Requires Node.js 22.18+ and pnpm (the version is pinned in `package.json`).
 ```sh
 pnpm install
 pnpm check        # format, lint, type-check, build, and test
-pnpm --filter example dev
 pnpm --filter site dev   # the introduction page
 ```
 
