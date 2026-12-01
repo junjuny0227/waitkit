@@ -18,8 +18,8 @@ Done by the maintainer, not by agents or workflows.
 
 1. GitHub: **Settings → Environments → New environment** named `npm`. Optionally restrict it to
    tags matching `v*`.
-2. npmjs.com, for each of the four packages: **Settings → Trusted publishing → GitHub
-   Actions** with organization or user `junjuny0227`, repository `waitkit`, workflow filename
+2. npmjs.com, for each package: **Settings → Trusted publishing → GitHub
+   Actions** with organization or user `junjuny0227`, repository `Waitkit` (exact case: npm compares it case-sensitively), workflow filename
    `publish.yml`, environment `npm`, and under **Allowed actions** tick **Allow npm publish**.
    New configurations allow only `npm stage publish` by default, and `publish.yml` publishes
    directly, so without the tick the publish step fails with `E403`. `npm dist-tag` is not
