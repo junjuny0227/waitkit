@@ -10,7 +10,8 @@ Instructions for coding agents working in this repository. Claude Code reads thi
 Waitkit is a pnpm + Turborepo monorepo of development-only network simulation libraries:
 `packages/core`, `packages/react`, `packages/msw`, `packages/cli`, `packages/devtools`,
 `packages/vue`, `packages/svelte`, `packages/angular`, plus `apps/example` (Vite +
-React demo). Packages extend the root `tsconfig.base.json` by relative path. The 1.0 design and the reasons
+React demo) and `apps/site` (the introduction page on GitHub Pages, a Vite app that runs the
+real `@waitkit/core` and `@waitkit/devtools`). Packages extend the root `tsconfig.base.json` by relative path. The 1.0 design and the reasons
 behind it are in `docs/rfc-1.0.md`; user-facing changes from 0.x are in `docs/migration-1.0.md`.
 
 ## Build and test
@@ -100,6 +101,9 @@ Never hand-edit these; change the source and regenerate.
 - CI (`.github/workflows/ci.yml`) runs install with `--frozen-lockfile`, then format:check,
   build, lint, check-types, and test on Node 22 and 24. It has not run on GitHub yet as of
   2026-11-27.
+- Pages (`.github/workflows/pages.yml`) builds `apps/site` and deploys it to
+  https://junjuny0227.github.io/waitkit/ on pushes to `main` that touch the site, core,
+  devtools, or the lockfile. The site is served under `/waitkit/`, so `vite.config.ts` sets `base`.
 - `pnpm lint` uses `--deny-warnings`: a warning fails the gate.
 - `pnpm build` fails on publint errors, so `package.json` `main`/`module`/`exports`/`bin` must
   name the exact files tsdown emits.
