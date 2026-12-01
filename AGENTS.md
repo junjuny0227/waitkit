@@ -102,8 +102,8 @@ Never hand-edit these; change the source and regenerate.
   build, lint, check-types, and test on Node 22 and 24. It has not run on GitHub yet as of
   2026-11-27.
 - Pages (`.github/workflows/pages.yml`) builds `apps/site` and deploys it to
-  https://junjuny0227.github.io/waitkit/ on pushes to `main` that touch the site, core,
-  devtools, or the lockfile. The site is served under `/waitkit/`, so `vite.config.ts` sets `base`.
+  https://junjuny0227.github.io/Waitkit/ on pushes to `main` that touch the site, core,
+  devtools, or the lockfile. The site is served under `/Waitkit/`, so `vite.config.ts` sets `base`.
 - `pnpm lint` uses `--deny-warnings`: a warning fails the gate.
 - `pnpm build` fails on publint errors, so `package.json` `main`/`module`/`exports`/`bin` must
   name the exact files tsdown emits.
