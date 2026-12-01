@@ -1,0 +1,70 @@
+{
+  "name": "@waitkit/vue",
+  "version": "1.0.0",
+  "description": "Vue plugin, composables, and floating devtools panel for Waitkit.",
+  "keywords": [
+    "devtools",
+    "fetch",
+    "loading",
+    "testing",
+    "timeout",
+    "vue"
+  ],
+  "homepage": "https://github.com/junjuny0227/waitkit/tree/main/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/junjuny0227/waitkit/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "junjuny0227",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/junjuny0227/waitkit.git",
+    "directory": "packages/vue"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "check-types": "tsc"
+  },
+  "dependencies": {
+    "@waitkit/core": "workspace:^",
+    "@waitkit/devtools": "workspace:^"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.0.1",
+    "publint": "^0.3.25",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
