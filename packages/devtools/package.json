@@ -1,6 +1,6 @@
 {
   "name": "@waitkit/devtools",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Framework-free floating devtools panel for Waitkit.",
   "keywords": [
     "devtools",

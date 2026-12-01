@@ -1,5 +1,13 @@
 # @waitkit/cli
 
+## 1.1.1
+
+### Patch Changes
+
+- 39f1a22: Point `repository` and `bugs` at the renamed GitHub repository, `junjuny0227/Waitkit`. npm checks `repository.url` against the provenance statement case-sensitively.
+- Updated dependencies [39f1a22]
+  - @waitkit/core@1.1.1
+
 ## 1.1.0
 
 ### Patch Changes
