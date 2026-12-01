@@ -1,0 +1,69 @@
+{
+  "name": "@waitkit/angular",
+  "version": "1.0.0",
+  "description": "Angular providers, signal-based inject functions, and the floating devtools panel for Waitkit.",
+  "keywords": [
+    "angular",
+    "devtools",
+    "fetch",
+    "loading",
+    "testing",
+    "timeout"
+  ],
+  "homepage": "https://github.com/junjuny0227/waitkit/tree/main/packages/angular#readme",
+  "bugs": {
+    "url": "https://github.com/junjuny0227/waitkit/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "junjuny0227",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/junjuny0227/waitkit.git",
+    "directory": "packages/angular"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "check-types": "tsc"
+  },
+  "dependencies": {
+    "@waitkit/core": "workspace:^",
+    "@waitkit/devtools": "workspace:^"
+  },
+  "devDependencies": {
+    "@angular/core": "^22.3.0",
+    "@arethetypeswrong/core": "^0.18.5",
+    "jsdom": "^31.0.1",
+    "publint": "^0.3.25",
+    "rxjs": "^7.8.2",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=17.0.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
