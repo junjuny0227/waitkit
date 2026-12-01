@@ -1,4 +1,4 @@
-// Values come from packages/react/DESIGN.md. Change the contract first, then this file.
+// Values come from packages/devtools/DESIGN.md. Change the contract first, then this file.
 
 export const DEVTOOLS_CSS = `
 :host { all: initial; }

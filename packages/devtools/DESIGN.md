@@ -70,8 +70,8 @@ components:
 
 # Waitkit DevTools design contract
 
-Applies to `packages/react/src/devtools/**`. Values here are the source of truth; the CSS in
-`devtools/styles.ts` uses them as custom properties.
+Applies to the framework-free `@waitkit/devtools` panel, including its framework adapters. Values here are the source of truth; the CSS in
+`src/styles.ts` uses them as custom properties.
 
 ## Overview
 
@@ -90,8 +90,8 @@ so the panel makes waiting visible; a template log of finished requests would no
 
 ## Colors
 
-Dark is the default theme; `theme="light"` or `theme="system"` switches the same variable names
-under `[data-theme='light']`.
+Dark is the default theme. The `light` option uses the light palette; `system` follows
+`prefers-color-scheme` with the same tokens.
 
 | Token           | Dark      | Light     | Use                                         |
 | --------------- | --------- | --------- | ------------------------------------------- |
@@ -160,8 +160,8 @@ offset), active (pressed), disabled/off.
 - `--wk-ease: cubic-bezier(0.2, 0, 0, 1)`; `--wk-fast: 120ms` for hover and chip changes,
   `--wk-panel: 160ms` for opening (fade + 4px rise).
 - Wait bars animate linearly over the real wait duration; that motion carries information.
-- `prefers-reduced-motion: reduce`: no open animation, wait bars show a static striped track and
-  the remaining time still counts down as text.
+- `prefers-reduced-motion: reduce`: no open animation or wait-bar transition; progress and
+  remaining time still update.
 - Shortcut: `Alt+Shift+W` toggles the panel (configurable, `false` disables).
 
 ## Do's and Don'ts
@@ -174,8 +174,8 @@ offset), active (pressed), disabled/off.
 
 ## Accessibility Constraints & Accepted Debt
 
-- The panel is an `aside` landmark labelled "Waitkit devtools"; the activity list is a `ul`
-  with `aria-live="polite"` announcing only finished requests.
+- The panel is an `aside` landmark labelled "Waitkit devtools"; the activity list is a `ul`,
+  with a separate `aria-live="polite"` region announcing only finished requests.
 - All controls are buttons reachable by Tab in visual order; targets are at least 24×24px.
 - Accepted debt: the panel can cover host content in its corner; mitigated by `position`,
   collapse, and the shortcut. Drag-to-move is not provided.

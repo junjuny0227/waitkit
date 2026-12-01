@@ -23,12 +23,16 @@ setupWaitKit(
 
 ## Packages
 
-| Package                              | What it does                                                                     |
-| ------------------------------------ | -------------------------------------------------------------------------------- |
-| [`@waitkit/core`](./packages/core)   | Patches `fetch` and applies delay, error, and timeout rules grouped in scenarios |
-| [`@waitkit/react`](./packages/react) | Provider, hooks, and a floating devtools panel to switch scenarios at runtime    |
-| [`@waitkit/msw`](./packages/msw)     | The same effects for Mock Service Worker handlers (MSW 2 and 3)                  |
-| [`@waitkit/cli`](./packages/cli)     | `waitkit init`, `list`, and `validate` for `waitkit.config.ts` files             |
+| Package                                    | What it does                                                                     |
+| ------------------------------------------ | -------------------------------------------------------------------------------- |
+| [`@waitkit/core`](./packages/core)         | Patches `fetch` and applies delay, error, and timeout rules grouped in scenarios |
+| [`@waitkit/react`](./packages/react)       | Provider, hooks, and a floating devtools panel to switch scenarios at runtime    |
+| [`@waitkit/msw`](./packages/msw)           | The same effects for Mock Service Worker handlers (MSW 2 and 3)                  |
+| [`@waitkit/cli`](./packages/cli)           | `waitkit init`, `list`, and `validate` for `waitkit.config.ts` files             |
+| [`@waitkit/devtools`](./packages/devtools) | Framework-free floating devtools panel, mounted with plain DOM                   |
+| [`@waitkit/vue`](./packages/vue)           | Vue plugin, composables, and the devtools panel as a component                   |
+| [`@waitkit/svelte`](./packages/svelte)     | Svelte store, context helpers, and a devtools action                             |
+| [`@waitkit/angular`](./packages/angular)   | Angular providers, signal-based inject functions, and the devtools panel         |
 
 `@waitkit/core` holds every rule: matching, validation, and the decision of what happens to a
 request. The other packages only execute that decision in their environment, so they behave the

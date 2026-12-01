@@ -8,7 +8,8 @@ Instructions for coding agents working in this repository. Claude Code reads thi
 ## What this repo is
 
 Waitkit is a pnpm + Turborepo monorepo of development-only network simulation libraries:
-`packages/core`, `packages/react`, `packages/msw`, `packages/cli`, plus `apps/example` (Vite +
+`packages/core`, `packages/react`, `packages/msw`, `packages/cli`, `packages/devtools`,
+`packages/vue`, `packages/svelte`, `packages/angular`, plus `apps/example` (Vite +
 React demo). Packages extend the root `tsconfig.base.json` by relative path. The 1.0 design and the reasons
 behind it are in `docs/rfc-1.0.md`; user-facing changes from 0.x are in `docs/migration-1.0.md`.
 
@@ -86,13 +87,13 @@ comes with a test in `packages/core/tests`, using `random` and fake timers.
 
 Never hand-edit these; change the source and regenerate.
 
-| File                                                            | Source                                                 | Regenerate                      | Checked by                              |
-| --------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------- | --------------------------------------- |
-| `packages/*/dist/**`                                            | `src/**`, `tsdown.config.ts`                           | `pnpm build`                    | publint + attw in the build             |
-| `packages/*/CHANGELOG.md`, versions                             | `.changeset/*.md`                                      | `pnpm changeset:version`        | review                                  |
-| `pnpm-lock.yaml`                                                | `package.json` files, catalog in `pnpm-workspace.yaml` | `pnpm install`                  | CI `--frozen-lockfile`                  |
-| `pnpm-workspace.yaml` `minimumReleaseAgeExclude`, `permissions` | pnpm 12 policy prompts                                 | `pnpm install` / `pnpm approve` | `pnpm install`                          |
-| `packages/{core,react,msw,cli}/LICENSE`, `NOTICE`               | root `LICENSE`, `NOTICE`                               | copy from root                  | review (npm packs only the package dir) |
+| File                                                                          | Source                                                 | Regenerate                      | Checked by                              |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------- | --------------------------------------- |
+| `packages/*/dist/**`                                                          | `src/**`, `tsdown.config.ts`                           | `pnpm build`                    | publint + attw in the build             |
+| `packages/*/CHANGELOG.md`, versions                                           | `.changeset/*.md`                                      | `pnpm changeset:version`        | review                                  |
+| `pnpm-lock.yaml`                                                              | `package.json` files, catalog in `pnpm-workspace.yaml` | `pnpm install`                  | CI `--frozen-lockfile`                  |
+| `pnpm-workspace.yaml` `minimumReleaseAgeExclude`, `permissions`               | pnpm 12 policy prompts                                 | `pnpm install` / `pnpm approve` | `pnpm install`                          |
+| `packages/{core,react,msw,cli,devtools,vue,svelte,angular}/LICENSE`, `NOTICE` | root `LICENSE`, `NOTICE`                               | copy from root                  | review (npm packs only the package dir) |
 
 ## Gates
 
