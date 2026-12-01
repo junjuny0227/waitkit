@@ -21,7 +21,7 @@ setupWaitKit(
 );
 ```
 
-Try it in the browser: **[junjuny0227.github.io/waitkit](https://junjuny0227.github.io/waitkit/)** runs a live demo with the DevTools panel.
+Try it in the browser: **[junjuny0227.github.io/Waitkit](https://junjuny0227.github.io/Waitkit/)** runs a live demo with the DevTools panel.
 
 ## Packages
 
