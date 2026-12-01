@@ -21,6 +21,8 @@ setupWaitKit(
 );
 ```
 
+Try it in the browser: **[junjuny0227.github.io/Waitkit](https://junjuny0227.github.io/Waitkit/)** runs a live demo with the DevTools panel.
+
 ## Packages
 
 | Package                                    | What it does                                                                     |
@@ -50,7 +52,7 @@ Requires Node.js 22.18+ and pnpm (the version is pinned in `package.json`).
 ```sh
 pnpm install
 pnpm check        # format, lint, type-check, build, and test
-pnpm --filter example dev
+pnpm --filter site dev   # the introduction page
 ```
 
 See [AGENTS.md](./AGENTS.md) for the repository conventions and [ROADMAP.md](./ROADMAP.md) for

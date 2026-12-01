@@ -1,0 +1,6 @@
+[
+  { "name": "Ada Lovelace", "role": "Analytical engine" },
+  { "name": "Grace Hopper", "role": "Compilers" },
+  { "name": "Alan Turing", "role": "Computability" },
+  { "name": "Margaret Hamilton", "role": "Flight software" }
+]

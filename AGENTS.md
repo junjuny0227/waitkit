@@ -9,8 +9,8 @@ Instructions for coding agents working in this repository. Claude Code reads thi
 
 Waitkit is a pnpm + Turborepo monorepo of development-only network simulation libraries:
 `packages/core`, `packages/react`, `packages/msw`, `packages/cli`, `packages/devtools`,
-`packages/vue`, `packages/svelte`, `packages/angular`, plus `apps/example` (Vite +
-React demo). Packages extend the root `tsconfig.base.json` by relative path. The 1.0 design and the reasons
+`packages/vue`, `packages/svelte`, `packages/angular`, plus `apps/site` (the introduction page
+on GitHub Pages, a Vite app that runs the real `@waitkit/core` and `@waitkit/devtools`). Packages extend the root `tsconfig.base.json` by relative path. The 1.0 design and the reasons
 behind it are in `docs/rfc-1.0.md`; user-facing changes from 0.x are in `docs/migration-1.0.md`.
 
 ## Build and test
@@ -26,9 +26,9 @@ Run from the repo root. Requires Node.js 22.18+; pnpm is pinned by `packageManag
 | `pnpm lint` / `pnpm lint:fix`                | oxlint with type-aware rules, warnings fail                                     | verified (exit 0, 2026-11-27)        |
 | `pnpm check-types`                           | `tsc` (TypeScript 7) in every package via Turbo                                 | verified (exit 0, 2026-11-27)        |
 | `pnpm build`                                 | tsdown builds; publint and attw run inside the build                            | verified (exit 0, 2026-11-27)        |
-| `pnpm test`                                  | Vitest in each package; `apps/example` runs `waitkit validate`                  | verified (exit 0, 2026-11-27)        |
+| `pnpm test`                                  | Vitest in each package                                                          | verified (exit 0, 2026-11-27)        |
 | `pnpm --filter <pkg> exec vitest run <file>` | One package or one file                                                         | verified (exit 0, 2026-11-27)        |
-| `pnpm --filter example dev`                  | Example app on Vite; `/api` is proxied to JSONPlaceholder                       | verified (served, 2026-11-27)        |
+| `pnpm --filter site dev`                     | Introduction page on Vite, served under `/Waitkit/`                             | verified (served, 2026-12-01)        |
 | `pnpm changeset`                             | Add a release note for npm-visible changes                                      | unverified (interactive)             |
 | `pnpm changeset status`                      | Show pending version bumps                                                      | verified (exit 0, 2026-11-27)        |
 | `pnpm release:check v<version>`              | Check every package is at the tag's version (release flow: `docs/releasing.md`) | verified (exit 1 on 0.x, 2026-11-27) |
@@ -100,6 +100,9 @@ Never hand-edit these; change the source and regenerate.
 - CI (`.github/workflows/ci.yml`) runs install with `--frozen-lockfile`, then format:check,
   build, lint, check-types, and test on Node 22 and 24. It has not run on GitHub yet as of
   2026-11-27.
+- Pages (`.github/workflows/pages.yml`) builds `apps/site` and deploys it to
+  https://junjuny0227.github.io/Waitkit/ on pushes to `main` that touch the site, core,
+  devtools, or the lockfile. The site is served under `/Waitkit/`, so `vite.config.ts` sets `base`.
 - `pnpm lint` uses `--deny-warnings`: a warning fails the gate.
 - `pnpm build` fails on publint errors, so `package.json` `main`/`module`/`exports`/`bin` must
   name the exact files tsdown emits.
@@ -138,7 +141,7 @@ Never hand-edit these; change the source and regenerate.
 
 - Branches: `<type>/<kebab-case>` with type `feat`, `fix`, `refactor`, `chore`, `docs`, `test`,
   or `ci`. Commits: Conventional Commits, scope when it helps (`core`, `react`, `msw`, `cli`,
-  `example`, `docs`, `release`, `tooling`, `ci`, `harness`). One logical change per commit; keep
+  `site`, `docs`, `release`, `tooling`, `ci`, `harness`). One logical change per commit; keep
   source, formatting churn, release metadata, and agent-instruction edits in separate commits.
 - PRs follow `.github/PULL_REQUEST_TEMPLATE.md` (purpose, changes, gate commands actually run,
   release impact, changeset). Reply to every review comment, including ones not applied, with
