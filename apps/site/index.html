@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#15120F" />
+    <title>Waitkit — make the slow network happen on purpose</title>
+    <meta
+      name="description"
+      content="Development-only network simulation for frontend apps. Delay, fail, or hang chosen requests to see your loading, error, timeout, and retry states."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./" aria-label="Waitkit home">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M12 7v5l3 2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          Waitkit
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#demo">Demo</a>
+          <a href="#setup">Setup</a>
+          <a href="#packages">Packages</a>
+          <a href="https://github.com/junjuny0227/waitkit">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker">Development-only network simulation</p>
+          <h1 id="hero-title">Make the slow network happen on&nbsp;purpose.</h1>
+          <p class="lede">
+            Waitkit delays, fails, or hangs the requests you choose, so you can see your loading,
+            error, timeout, and retry states before your users do. Switch scenarios at runtime from
+            a floating panel; production builds never load it.
+          </p>
+          <div class="install">
+            <code id="install-cmd">pnpm add -D @waitkit/core @waitkit/react</code>
+            <button class="copy" type="button" data-copy="install-cmd">Copy</button>
+          </div>
+          <ul class="frameworks" aria-label="Supported environments">
+            <li>React</li>
+            <li>Vue</li>
+            <li>Svelte</li>
+            <li>Angular</li>
+            <li>MSW</li>
+            <li>Plain <code>fetch</code></li>
+          </ul>
+        </div>
+
+        <section id="demo" class="demo" aria-labelledby="demo-title">
+          <div class="demo-head">
+            <h2 id="demo-title">Live demo</h2>
+            <span class="demo-note">This page is running Waitkit right now.</span>
+          </div>
+          <div class="scenario-picker" role="group" aria-label="Scenario">
+            <button type="button" class="pick" data-scenario="">No simulation</button>
+          </div>
+          <div class="team" aria-live="polite">
+            <div class="team-head">
+              <span class="team-title">Team</span>
+              <code class="team-url">GET /data/team.json</code>
+            </div>
+            <div class="team-body" id="team-body"></div>
+          </div>
+          <button type="button" class="reload" id="reload">Fetch again</button>
+          <p class="demo-foot">
+            The panel in the corner is <code>@waitkit/devtools</code>. Press
+            <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> to open or close it.
+          </p>
+        </section>
+      </section>
+
+      <section class="band" aria-labelledby="why-title">
+        <div class="wrap">
+          <h2 id="why-title" class="section-title">States you only see on a bad day</h2>
+          <div class="cases">
+            <article class="case">
+              <h3><span class="tag tag-delay">delay</span> Slow responses</h3>
+              <p>
+                A fixed time or a random range. Check that skeletons appear, spinners do not flash,
+                and buttons cannot be pressed twice.
+              </p>
+            </article>
+            <article class="case">
+              <h3><span class="tag tag-error">error</span> Failed responses</h3>
+              <p>
+                Any status, headers, and body, every time or at a rate. Check the error message, the
+                retry button, and what happens to the data already on screen.
+              </p>
+            </article>
+            <article class="case">
+              <h3><span class="tag tag-timeout">timeout</span> Hanging requests</h3>
+              <p>
+                The request waits and then rejects. Check that your own timeout fires, and that
+                aborting a request really cancels it.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup" class="wrap setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" class="section-title">Set up in two files</h2>
+        <div class="steps">
+          <div class="step">
+            <p class="step-label"><span>1</span> Describe scenarios once</p>
+            <pre class="code" data-snippet="config"></pre>
+          </div>
+          <div class="step">
+            <p class="step-label"><span>2</span> Add the panel to your app</p>
+            <div class="tabs" role="tablist" aria-label="Framework">
+              <button type="button" role="tab" data-tab="react">React</button>
+              <button type="button" role="tab" data-tab="vue">Vue</button>
+              <button type="button" role="tab" data-tab="svelte">Svelte</button>
+              <button type="button" role="tab" data-tab="angular">Angular</button>
+              <button type="button" role="tab" data-tab="vanilla">Vanilla</button>
+            </div>
+            <pre class="code" id="framework-code" role="tabpanel" tabindex="0"></pre>
+          </div>
+        </div>
+        <p class="note">
+          <code>waitkit validate</code> checks the same config in CI, and an invalid config throws a
+          <code>WaitKitConfigError</code> that lists every problem with its path.
+        </p>
+      </section>
+
+      <section id="packages" class="band" aria-labelledby="packages-title">
+        <div class="wrap">
+          <h2 id="packages-title" class="section-title">Packages</h2>
+          <p class="section-lede">
+            <code>@waitkit/core</code> decides what happens to every request. The other packages
+            only carry that decision into their environment, so a rule behaves the same everywhere.
+            All packages share one version.
+          </p>
+          <ul class="packages" id="package-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>Apache-2.0 · Built by <a href="https://github.com/junjuny0227">junjuny0227</a></span>
+        <span>
+          <a href="https://github.com/junjuny0227/waitkit">Source</a> ·
+          <a href="https://github.com/junjuny0227/waitkit/releases">Releases</a> ·
+          <a href="https://www.npmjs.com/org/waitkit">npm</a>
+        </span>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

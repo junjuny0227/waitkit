@@ -289,6 +289,22 @@ importers:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(yaml@2.9.1)
 
+  apps/site:
+    dependencies:
+      '@waitkit/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@waitkit/devtools':
+        specifier: workspace:*
+        version: link:../../packages/devtools
+    devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.0
+        version: 8.4.0(@types/node@24.12.4)(esbuild@0.27.7)(jiti@2.7.0)(yaml@2.9.1)
+
   packages/angular:
     dependencies:
       '@waitkit/core':
