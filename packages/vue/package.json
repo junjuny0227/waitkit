@@ -1,6 +1,6 @@
 {
   "name": "@waitkit/vue",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Vue plugin, composables, and floating devtools panel for Waitkit.",
   "keywords": [
     "devtools",
