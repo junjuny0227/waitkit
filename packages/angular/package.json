@@ -10,15 +10,15 @@
     "testing",
     "timeout"
   ],
-  "homepage": "https://github.com/junjuny0227/waitkit/tree/main/packages/angular#readme",
+  "homepage": "https://github.com/junjuny0227/Waitkit/tree/main/packages/angular#readme",
   "bugs": {
-    "url": "https://github.com/junjuny0227/waitkit/issues"
+    "url": "https://github.com/junjuny0227/Waitkit/issues"
   },
   "license": "Apache-2.0",
   "author": "junjuny0227",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/junjuny0227/waitkit.git",
+    "url": "git+https://github.com/junjuny0227/Waitkit.git",
     "directory": "packages/angular"
   },
   "files": [
