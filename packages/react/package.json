@@ -48,7 +48,8 @@
     "check-types": "tsc"
   },
   "dependencies": {
-    "@waitkit/core": "workspace:^"
+    "@waitkit/core": "workspace:^",
+    "@waitkit/devtools": "workspace:^"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",

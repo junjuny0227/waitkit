@@ -36,7 +36,9 @@ It collapses to a small launcher that shows the current scenario and how many re
 waiting, remembers its open state in `localStorage`, and renders nothing once the controller
 is disposed. The panel lives in a shadow root, so your app's CSS does not affect it.
 
-Requires `react-dom` (the panel is rendered through a portal).
+The panel itself comes from [`@waitkit/devtools`](../devtools); this component is a thin wrapper
+that mounts it for the provider's controller and removes it on unmount. It renders nothing in the
+React tree (and nothing on the server). Design notes: [`DESIGN.md`](../devtools/DESIGN.md).
 
 | Prop            | Default          | Description                                                    |
 | --------------- | ---------------- | -------------------------------------------------------------- |
